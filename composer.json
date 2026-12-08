@@ -1,0 +1,68 @@
+{
+    "name": "nieknijland/lidl-php",
+    "description": "Unofficial read-only PHP client for Lidl Netherlands: weekly folder, stores, in-store catalogue pages and current offers",
+    "keywords": [
+        "lidl",
+        "lidl nederland",
+        "groceries",
+        "folder",
+        "offers"
+    ],
+    "homepage": "https://github.com/nieknijland/lidl-php",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "NiekNijland",
+            "email": "niek@nijland.cc",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^10.3",
+        "rector/rector": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "NiekNijland\\Lidl\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NiekNijland\\Lidl\\Tests\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit --testsuite=Unit --no-coverage",
+        "test-live": "LIDL_LIVE_TESTS=1 vendor/bin/phpunit --testsuite=Live --no-coverage",
+        "test-all": "vendor/bin/phpunit --no-coverage",
+        "test-coverage": "vendor/bin/phpunit --testsuite=Unit --coverage",
+        "golden": "php scripts/generate-golden.php",
+        "format": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse",
+        "rector": "vendor/bin/rector process",
+        "rector:dry-run": "vendor/bin/rector process --dry-run",
+        "pint": "vendor/bin/pint",
+        "codestyle": [
+            "@rector",
+            "@pint",
+            "@analyse"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
